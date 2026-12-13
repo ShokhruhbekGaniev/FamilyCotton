@@ -6,6 +6,7 @@ services:
   db:
     image: postgres:16-alpine
     container_name: familycotton-db
+    mem_limit: 512m   # cap: one leaking service must not take the whole shared host (peak ~32 MiB, 2026-12-14)
     env_file:
       - .env.prod
     environment:
@@ -32,6 +33,7 @@ services:
       dockerfile: Dockerfile
     image: familycotton-api-api:${API_TAG:-latest}
     container_name: familycotton-api
+    mem_limit: 512m   # cap: one leaking service must not take the whole shared host (peak ~10 MiB, 2026-12-14)
     env_file:
       - .env.prod
     ports:
